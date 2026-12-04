@@ -214,7 +214,6 @@ INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_n
 INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (401, 4, '0,4', '基础组件', 'C', '', 'basic', 'Layout', NULL, NULL, 1, 1, 'el-icon-Brush', '', now(), now(), NULL);
 INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (40101, 401, '0,4,401', 'Icons', 'M', 'IconDemo', 'icon-demo', 'demo/component/icons', NULL, 1, 1, 1, 'el-icon-Notification', '', now(), now(), NULL);
 INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (40102, 401, '0,4,401', '拖拽组件', 'M', 'Drag', 'drag', 'demo/component/drag', NULL, NULL, 1, 2, '', '', now(), now(), NULL);
-INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (40103, 401, '0,4,401', '滚动文本', 'M', 'TextScroll', 'text-scroll', 'demo/component/text-scroll', NULL, NULL, 1, 3, '', '', now(), now(), NULL);
 INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (40104, 401, '0,4,401', '字典实时同步', 'M', 'DictSync', 'dict-sync', 'demo/component/dict-sync', NULL, NULL, 1, 4, '', '', now(), now(), NULL);
 
 -- 表单组件（数据录入场景）
@@ -323,7 +322,7 @@ INSERT INTO `sys_role_menu` VALUES
 (5, 10201), (5, 10202), (5, 10203), (5, 10204), (5, 10205), (6, 1), (6, 101), (6, 10101), (6, 10102), (6, 10103),
 (6, 10104), (6, 10105), (6, 10106), (6, 10107), (6, 102), (6, 10201), (6, 10202), (6, 10203), (6, 10204), (6, 10205),
 (7, 1), (7, 101), (7, 10101), (7, 10102), (7, 10103), (7, 10104), (7, 10105), (7, 10106), (7, 10107), (7, 102),
-(7, 10201), (7, 10202), (7, 10203), (7, 10204), (7, 10205), (2, 401), (2, 40101), (2, 40102), (2, 40103), (2, 40104), (2, 402), (2, 40201),
+(7, 10201), (7, 10202), (7, 10203), (7, 10204), (7, 10205), (2, 401), (2, 40101), (2, 40102), (2, 40104), (2, 402), (2, 40201),
 (2, 40202), (2, 40203), (2, 40204), (2, 40205), (2, 403), (2, 40401), (2, 40402), (2, 404), (2, 501),
 (2, 50101), (2, 5010101), (2, 5010102), (2, 601), (2, 602), (2, 603), (2, 604), (2, 605);
 

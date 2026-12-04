@@ -551,7 +551,7 @@ func (s *Service) SaveMenu(ctx context.Context, formID int64, form *model.FormMe
 			existing.Name = strings.TrimSpace(form.MenuName)
 			existing.RouteName = routeName
 			existing.RoutePath = entity.FormKey
-			existing.Component = "dynamic-form/render"
+			existing.Component = "extensions/dynamic-form/render"
 			existing.Params = params
 			existing.TreePath = treePath
 			if err := s.repo.UpdateMenu(ctx, existing); err != nil {
@@ -569,7 +569,7 @@ func (s *Service) SaveMenu(ctx context.Context, formID int64, form *model.FormMe
 			Type:      "M",
 			RouteName: routeName,
 			RoutePath: entity.FormKey,
-			Component: "dynamic-form/render",
+			Component: "extensions/dynamic-form/render",
 			Params:    params,
 			Visible:   1,
 			Sort:      1,
