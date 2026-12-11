@@ -279,7 +279,7 @@ ai:
 
 | 📱 Mobile live preview | [app.youlai.tech](https://app.youlai.tech) |
 
-| 🔗 Apifox API docs | [apifox.com](https://www.apifox.cn/apidoc/shared-195e783f-4d85-4235-a038-eec696de4ea5) |
+| 🔗 API docs | [api.youlai.tech](https://api.youlai.tech/doc.html) |
 
 | 🔗 Local API docs | [localhost:8000/swagger/index.html](http://localhost:8000/swagger/index.html) |
 
