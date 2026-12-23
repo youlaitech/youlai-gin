@@ -1,17 +1,14 @@
 <template>
   <div class="page-container">
-    <!-- 搜索 -->
-    <el-card class="page-search" shadow="never">
-      <el-form ref="queryFormRef" :model="params" :inline="true">
+    <SearchForm ref="searchFormRef" :model="params" @search="handleQuery" @reset="handleResetQuery">
 #foreach($fieldConfig in $fieldConfigsInQuery)        <el-form-item label="$fieldConfig.fieldComment" prop="$fieldConfig.fieldName">
 #if($fieldConfig.formType == "INPUT")          <el-input
             v-model="params.$fieldConfig.fieldName"
             placeholder="$fieldConfig.fieldComment"
             clearable
-            @keyup.enter="handleQuery()"
           />
 #elseif($fieldConfig.formType == "SELECT")#if($fieldConfig.hasDictType)          <DictSelect v-model="params.$fieldConfig.fieldName" code="$fieldConfig.dictType" />
-#else          <el-select v-model="params.$fieldConfig.fieldName" placeholder="请选择$fieldConfig.fieldComment">
+#else          <el-select v-model="params.$fieldConfig.fieldName" class="w-field-md" placeholder="请选择$fieldConfig.fieldComment">
             <el-option :key="1" :value="1" label="选项一" />
             <el-option :key="2" :value="2" label="选项二" />
           </el-select>
@@ -40,7 +37,7 @@
             value-format="YYYY-MM-DD HH:mm:ss"
 #end          />
 #elseif($fieldConfig.formType == "DATE")          <el-date-picker
-            class="!w-[240px]"
+            class="w-field-lg"
             v-model="params.$fieldConfig.fieldName"
 #if($fieldConfig.queryType == "BETWEEN")            type="daterange"
             range-separator="~"
@@ -51,42 +48,33 @@
 #end            value-format="YYYY-MM-DD"
           />
 #end        </el-form-item>
-#end        <el-form-item class="search-buttons">
-          <el-button type="primary" @click="handleQuery">搜索</el-button>
-          <el-button @click="handleResetQuery">重置</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
+#end    </SearchForm>
 
     <!-- 表格 -->
-    <el-card ref="tableWrapperRef" class="page-content" shadow="never">
-      <div class="page-toolbar">
-        <div class="page-toolbar__left">
-          <el-button
-            v-hasPerm="['${permissionPrefix}:create']"
-            type="primary"
-            @click="handleCreateClick()"
-          >新增</el-button>
-          <el-button
-            v-hasPerm="['${permissionPrefix}:delete']"
-            type="danger"
-            :disabled="!hasSelection"
-            @click="handleBatchDelete()"
-          >删除</el-button>
-        </div>
-        <div class="page-toolbar__right">
-          <el-tooltip content="刷新" placement="top">
-            <el-button class="page-icon-btn" @click="fetchData">
-              <el-icon><Refresh /></el-icon>
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="全屏" placement="top">
-            <el-button class="page-icon-btn" @click="toggleFullscreen">
-              <el-icon><FullScreen /></el-icon>
-            </el-button>
-          </el-tooltip>
-        </div>
-      </div>
+    <el-card ref="tableWrapperRef" class="page-content page-content--flush" shadow="never">
+      <TableToolbar
+        :loading="loading"
+        @refresh="fetchData"
+        @toggle-fullscreen="toggleFullscreen"
+      >
+        <el-button
+          v-if="hasSelection"
+          v-hasPerm="['${permissionPrefix}:delete']"
+          type="danger"
+          plain
+          @click="handleBatchDelete()"
+        >
+          批量删除 ({{ selectedIds.length }})
+        </el-button>
+        <el-button
+          v-hasPerm="['${permissionPrefix}:create']"
+          :icon="Plus"
+          type="primary"
+          @click="handleCreateClick()"
+        >
+          新增
+        </el-button>
+      </TableToolbar>
 
       <div class="page-table-wrapper">
         <el-table
@@ -136,13 +124,12 @@
         </el-table>
       </div>
 
-      <pagination
+      <Pagination
         v-if="total > 0"
-        v-model:total="total"
-        v-model:page="params.pageNum"
-        v-model:limit="params.pageSize"
-        class="page-pagination"
-        @pagination="fetchData"
+        v-model:current-page="params.pageNum"
+        v-model:page-size="params.pageSize"
+        :total="total"
+        @change="fetchData"
       />
     </el-card>
 
@@ -197,7 +184,7 @@
             value-format="YYYY-MM-DD HH:mm:ss"
           />
 #elseif($fieldConfig.formType == "DATE")          <el-date-picker
-            class="!w-[240px]"
+            class="w-field-lg"
             v-model="formData.$fieldConfig.fieldName"
             type="date"
             placeholder="$fieldConfig.fieldComment"
@@ -223,7 +210,9 @@ import {
   type FormInstance,
   type FormRules,
 } from "element-plus";
-import { FullScreen, Refresh } from "@element-plus/icons-vue";
+import { Plus } from "@element-plus/icons-vue";
+import SearchForm from "@/components/SearchForm/index.vue";
+import TableToolbar from "@/components/TableToolbar/index.vue";
 import { usePageTable, useTableSelection } from "@/composables";
 import ${entityName}API from "@/api/${moduleName}/${entityKebab}";
 import type {
@@ -237,7 +226,7 @@ defineOptions({
   inheritAttrs: false,
 });
 
-const queryFormRef = ref<FormInstance>();
+const searchFormRef = ref<InstanceType<typeof SearchForm>>();
 const dataFormRef = ref<FormInstance>();
 const tableWrapperRef = ref<HTMLElement | null>(null);
 const { toggle: toggleFullscreen } = useFullscreen(tableWrapperRef);
@@ -251,7 +240,7 @@ const { loading, list, total, params, fetchData, handleQuery, handleResetQuery }
     pageSize: 10,
   },
   request: ${entityName}API.getPage,
-  onBeforeReset: () => queryFormRef.value?.resetFields(),
+  onBeforeReset: () => searchFormRef.value?.resetFields(),
 });
 
 const { selectedIds, hasSelection, handleSelectionChange } = useTableSelection<${entityName}Item>();
